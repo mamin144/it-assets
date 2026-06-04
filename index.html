@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Asset — El Maadi Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0d1b2a;
+    --blue:   #1a3a5c;
+    --accent: #00c2ff;
+    --gold:   #f0a500;
+    --white:  #f4f7fb;
+    --gray:   #8a9bb0;
+    --card:   #112233;
+    --border: rgba(0,194,255,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── background grid ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,194,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,194,255,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── glowing orbs ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .orb1 { width:400px;height:400px;background:rgba(0,194,255,.12);top:-100px;right:-80px; }
+  .orb2 { width:300px;height:300px;background:rgba(240,165,0,.09);bottom:-60px;left:-60px;animation-delay:-4s; }
+  @keyframes drift { from{transform:translateY(0) scale(1)} to{transform:translateY(30px) scale(1.05)} }
+
+  /* ── top bar ── */
+  header {
+    position: relative; z-index: 10;
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,27,42,.85);
+    backdrop-filter: blur(12px);
+  }
+  .logo-box {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), #0077aa);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700; font-size: 13px; color: var(--navy);
+    flex-shrink: 0;
+  }
+  .org-name { font-size: 13px; color: var(--gray); letter-spacing: .08em; text-transform: uppercase; }
+  .org-title { font-size: 17px; font-weight: 700; color: var(--white); }
+  .header-badge {
+    margin-left: auto;
+    padding: 4px 12px;
+    background: rgba(0,194,255,.12);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 11px; color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .06em;
+  }
+
+  /* ── main card ── */
+  main {
+    position: relative; z-index: 5;
+    max-width: 520px;
+    margin: 48px auto;
+    padding: 0 16px 60px;
+    animation: fadeUp .55s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── status badge ── */
+  .status-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22dd88;
+    box-shadow: 0 0 8px #22dd88;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+  .status-text { font-size: 12px; color: #22dd88; font-family:'Space Mono',monospace; letter-spacing:.06em; }
+
+  /* ── asset id hero ── */
+  .asset-hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .asset-hero::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+
+  .asset-label {
+    font-size: 11px; color: var(--gray);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .asset-id {
+    font-size: 38px; font-weight: 800; color: var(--white);
+    letter-spacing: -.01em; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .asset-model {
+    font-size: 15px; color: var(--accent); font-weight: 600;
+  }
+
+  .corner-icon {
+    position: absolute; top: 24px; right: 24px;
+    width: 48px; height: 48px;
+    background: rgba(0,194,255,.1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  /* ── specs grid ── */
+  .specs-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 6px 0;
+    margin-bottom: 16px;
+  }
+
+  .spec-row {
+    display: flex; align-items: center;
+    padding: 14px 24px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    transition: background .2s;
+    animation: slideIn .4s ease both;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row:hover { background: rgba(0,194,255,.05); }
+
+  @keyframes slideIn {
+    from { opacity:0; transform:translateX(-12px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+
+  .spec-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(0,194,255,.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .spec-key {
+    font-size: 11px; color: var(--gray);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .spec-val {
+    font-size: 15px; font-weight: 600; color: var(--white);
+  }
+
+  /* ── serial badge ── */
+  .serial-card {
+    background: linear-gradient(135deg, rgba(240,165,0,.12), rgba(0,194,255,.08));
+    border: 1px solid rgba(240,165,0,.3);
+    border-radius: 12px;
+    padding: 16px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .serial-label { font-size: 11px; color: var(--gold); font-family:'Space Mono',monospace; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; }
+  .serial-val   { font-size: 18px; font-weight: 700; font-family:'Space Mono',monospace; color: var(--white); letter-spacing:.05em; }
+  .serial-icon  { font-size: 28px; opacity:.6; }
+
+  /* ── footer ── */
+  .scan-footer {
+    text-align: center;
+    font-size: 11px; color: var(--gray);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .08em;
+    margin-top: 28px;
+  }
+  .scan-footer span { color: var(--accent); }
+
+  /* ── not found ── */
+  .not-found {
+    text-align: center; padding: 60px 20px;
+  }
+  .not-found .big { font-size: 64px; }
+  .not-found h2 { font-size: 22px; color: var(--white); margin: 12px 0 8px; }
+  .not-found p  { color: var(--gray); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+  <div class="logo-box">IT</div>
+  <div>
+    <div class="org-name">El Maadi Group</div>
+    <div class="org-title">IT Asset Registry</div>
+  </div>
+  <div class="header-badge">VERIFIED ASSET</div>
+</header>
+
+<main id="app">
+  <div class="not-found">
+    <div class="big">⏳</div>
+    <h2>Loading asset data…</h2>
+    <p>Please wait</p>
+  </div>
+</main>
+
+<script>
+// ── All assets stored here ──────────────────────────────────────────────────
+// VBA will regenerate this file with updated data automatically
+const ASSETS = [
+  { id:"LAP001", serial:"SN12345", model:"HP EliteBook 840 G5",  cpu:"Intel Core i5-8350U", ram:"8GB",  storage:"256GB SSD" },
+  { id:"LAP002", serial:"SN67890", model:"Dell Latitude 7490",   cpu:"Intel Core i7-8650U", ram:"16GB", storage:"512GB SSD" },
+  { id:"LAP003", serial:"SN11223", model:"Lenovo ThinkPad T480", cpu:"Intel Core i5-8250U", ram:"8GB",  storage:"256GB SSD" },
+];
+
+const ICONS = {
+  model:   "💻",
+  cpu:     "⚡",
+  ram:     "🧠",
+  storage: "💾",
+};
+
+function getParam() {
+  const p = new URLSearchParams(location.search).get("id");
+  if (p) return p.toUpperCase();
+  // also support hash  #LAP001
+  const h = location.hash.replace("#","");
+  if (h) return h.toUpperCase();
+  // last path segment  /it-assets/LAP001
+  const seg = location.pathname.split("/").filter(Boolean).pop();
+  if (seg && seg !== "index.html") return seg.toUpperCase();
+  return null;
+}
+
+function render(asset) {
+  const delays = ["","animation-delay:.08s","animation-delay:.16s","animation-delay:.24s"];
+  document.getElementById("app").innerHTML = `
+    <div class="status-row">
+      <div class="status-dot"></div>
+      <div class="status-text">ASSET VERIFIED — EL MAADI GROUP IT</div>
+    </div>
+
+    <div class="asset-hero">
+      <div class="asset-label">Asset Identifier</div>
+      <div class="asset-id">${asset.id}</div>
+      <div class="asset-model">${asset.model}</div>
+      <div class="corner-icon">💻</div>
+    </div>
+
+    <div class="serial-card">
+      <div>
+        <div class="serial-label">Serial Number</div>
+        <div class="serial-val">${asset.serial}</div>
+      </div>
+      <div class="serial-icon">🔖</div>
+    </div>
+
+    <div class="specs-card">
+      ${[
+        ["CPU",     "⚡", asset.cpu],
+        ["Memory",  "🧠", asset.ram],
+        ["Storage", "💾", asset.storage],
+      ].map(([k,ic,v], i) => `
+        <div class="spec-row" style="${delays[i]}">
+          <div class="spec-icon">${ic}</div>
+          <div>
+            <div class="spec-key">${k}</div>
+            <div class="spec-val">${v}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <div class="scan-footer">
+      Scanned via QR · <span>El Maadi Group</span> · IT Department
+    </div>
+  `;
+}
+
+function renderNotFound(id) {
+  document.getElementById("app").innerHTML = `
+    <div class="not-found">
+      <div class="big">🔍</div>
+      <h2>Asset Not Found</h2>
+      <p>No record found for <strong style="color:var(--accent)">${id || "unknown"}</strong><br>
+      Please contact the IT department.</p>
+    </div>
+  `;
+}
+
+// ── Init ────────────────────────────────────────────────────────────────────
+const id    = getParam();
+const asset = id ? ASSETS.find(a => a.id === id) : null;
+
+if (asset)       render(asset);
+else if (id)     renderNotFound(id);
+else {
+  // No ID → show all assets list
+  document.getElementById("app").innerHTML = `
+    <div class="status-row">
+      <div class="status-dot"></div>
+      <div class="status-text">EL MAADI GROUP — ASSET REGISTRY</div>
+    </div>
+    <div class="specs-card">
+      ${ASSETS.map((a,i) => `
+        <div class="spec-row" style="cursor:pointer;animation-delay:${i*80}ms"
+             onclick="location.href='?id=${a.id}'">
+          <div class="spec-icon">💻</div>
+          <div style="flex:1">
+            <div class="spec-key">${a.id} · ${a.serial}</div>
+            <div class="spec-val">${a.model}</div>
+          </div>
+          <div style="color:var(--accent);font-size:18px">›</div>
+        </div>`).join("")}
+    </div>
+    <div class="scan-footer">Scan a QR sticker to view full asset details</div>
+  `;
+}
+</script>
+</body>
+</html>
